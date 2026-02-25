@@ -1,0 +1,2 @@
+Model Type: Logistic Regression
+Features: url_length, https_present, dot_count, special_char_count, ip_present, suspicious_words, subdomain_count, domain_age, url_entropy, path_length, query_present, fragment_present

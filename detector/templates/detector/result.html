@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Main Result Card -->
+            <div class="card bg-dark border-3 {% if is_phishing %}border-danger{% else %}border-success{% endif %} shadow-lg mb-4">
+                <div class="card-body p-5 text-center">
+                    <!-- Result Icon -->
+                    <div class="mb-4">
+                        {% if is_phishing %}
+                            <i class="fas fa-exclamation-triangle fa-5x text-danger animated-shake"></i>
+                        {% else %}
+                            <i class="fas fa-check-circle fa-5x text-success animated-pulse"></i>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Result Text -->
+                    <h2 class="text-white mb-2">{{ prediction }}</h2>
+                    
+                    <!-- URL Display -->
+                    <div class="bg-secondary bg-opacity-25 p-3 rounded mb-4">
+                        <small class="text-info d-block mb-2">ANALYZED URL:</small>
+                        <code class="text-light text-break">{{ url }}</code>
+                    </div>
+                    
+                    <!-- Confidence & Risk Level -->
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-secondary bg-opacity-25 border-0">
+                                <div class="card-body">
+                                    <small class="text-info">CONFIDENCE</small>
+                                    <h4 class="text-white mb-2">{{ confidence }}%</h4>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar {% if is_phishing %}bg-danger{% else %}bg-success{% endif %}" 
+                                             style="width: {{ confidence }}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-secondary bg-opacity-25 border-0">
+                                <div class="card-body">
+                                    <small class="text-info">RISK LEVEL</small>
+                                    <h4 class="mb-2">
+                                        {% if risk_level == 'HIGH' %}
+                                            <span class="badge bg-danger">{{ risk_level }} RISK</span>
+                                        {% elif risk_level == 'MEDIUM' %}
+                                            <span class="badge bg-warning">{{ risk_level }} RISK</span>
+                                        {% else %}
+                                            <span class="badge bg-success">{{ risk_level }} RISK</span>
+                                        {% endif %}
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendation -->
+                    <div class="alert {% if is_phishing %}alert-danger{% else %}alert-success{% endif %}" role="alert">
+                        <i class="fas fa-lightbulb"></i>
+                        {% if is_phishing %}
+                            <strong>Warning:</strong> This website appears to be a phishing attempt. Do not enter any personal information or credentials.
+                        {% else %}
+                            <strong>Safe:</strong> This website appears to be legitimate. However, always be cautious with personal information.
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Analysis -->
+            <div class="card bg-dark border-info mb-4">
+                <div class="card-header bg-dark border-info">
+                    <h5 class="text-white mb-0">
+                        <i class="fas fa-magnifying-glass"></i> Feature Analysis
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-sm mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="text-info fw-bold">HTTPS Protocol:</td>
+                                    <td>
+                                        {% if features.https_present %}
+                                            <span class="badge bg-success"><i class="fas fa-check"></i> Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-warning"><i class="fas fa-times"></i> No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-info fw-bold">URL Length:</td>
+                                    <td>{{ features.url_length }} characters</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-info fw-bold">Suspicious Keywords:</td>
+                                    <td>
+                                        {% if features.suspicious_words %}
+                                            <span class="badge bg-danger">Found</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Not Found</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-info fw-bold">IP Address in URL:</td>
+                                    <td>
+                                        {% if features.ip_present %}
+                                            <span class="badge bg-danger"><i class="fas fa-times"></i> Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-success"><i class="fas fa-check"></i> No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-info fw-bold">Subdomains Count:</td>
+                                    <td>{{ features.subdomain_count }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-info fw-bold">Special Characters:</td>
+                                    <td>{{ features.special_char_count }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-info fw-bold">Domain Age:</td>
+                                    <td>
+                                        {% if features.domain_age %}
+                                            <span class="badge bg-success">Established</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">New</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-center">
+                <a href="{% url 'index' %}" class="btn btn-lg btn-outline-info">
+                    <i class="fas fa-search"></i> Check Another URL
+                </a>
+                <a href="{% url 'dashboard' %}" class="btn btn-lg btn-outline-success">
+                    <i class="fas fa-chart-line"></i> View Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

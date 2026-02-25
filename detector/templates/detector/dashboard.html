@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .chart-container {
+        position: relative;
+        height: 400px;
+        margin-bottom: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <!-- Header -->
+        <h1 class="text-white mb-4"><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+
+        <!-- Key Statistics -->
+        {% if stats %}
+        <div class="row mb-5">
+            <div class="col-md-3 mb-3">
+                <div class="card bg-dark border-info shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-info text-uppercase mb-2">Total Predictions</h6>
+                        <h2 class="text-white mb-0">{{ stats.total_predictions }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-dark border-danger shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-danger text-uppercase mb-2">Phishing Detected</h6>
+                        <h2 class="text-white mb-0">{{ stats.phishing_detected }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-dark border-success shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-success text-uppercase mb-2">Legitimate Sites</h6>
+                        <h2 class="text-white mb-0">{{ stats.legitimate_detected }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-dark border-warning shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-warning text-uppercase mb-2">Phishing Rate</h6>
+                        <h2 class="text-white mb-0">{{ stats.phishing_percentage|floatformat:1 }}%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <!-- Pie Chart -->
+            <div class="col-lg-6 mb-4">
+                <div class="card bg-dark border-info">
+                    <div class="card-header bg-dark border-info">
+                        <h5 class="text-info mb-0"><i class="fas fa-pie-chart"></i> Detection Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Level Chart -->
+            <div class="col-lg-6 mb-4">
+                <div class="card bg-dark border-warning">
+                    <div class="card-header bg-dark border-warning">
+                        <h5 class="text-warning mb-0"><i class="fas fa-exclamation-triangle"></i> Risk Levels</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Stats -->
+        {% if daily_stats %}
+        <div class="card bg-dark border-info">
+            <div class="card-header bg-dark border-info">
+                <h5 class="text-info mb-0"><i class="fas fa-calendar"></i> Daily Predictions (Last 7 Days)</h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="dailyChart"></canvas>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    // Chart.js configurations
+    const chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: { color: '#fff', font: { size: 12 } }
+            }
+        }
+    };
+
+    // Pie Chart
+    const ctx1 = document.getElementById('pieChart')?.getContext('2d');
+    if (ctx1) {
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: ['Phishing', 'Legitimate'],
+                datasets: [{
+                    data: [{{ stats.phishing_detected }}, {{ stats.legitimate_detected }}],
+                    backgroundColor: ['#dc3545', '#28a745'],
+                    borderColor: '#0A192F',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    legend: { position: 'bottom', labels: chartOptions.plugins.legend.labels }
+                }
+            }
+        });
+    }
+
+    // Risk Level Chart
+    const ctx2 = document.getElementById('riskChart')?.getContext('2d');
+    if (ctx2) {
+        const riskData = {
+            'HIGH': 0,
+            'MEDIUM': 0,
+            'LOW': 0
+        };
+        
+        {% for risk in risk_breakdown %}
+            riskData['{{ risk.risk_level }}'] = {{ risk.count }};
+        {% endfor %}
+
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['HIGH', 'MEDIUM', 'LOW'],
+                datasets: [{
+                    label: 'Count',
+                    data: [riskData['HIGH'], riskData['MEDIUM'], riskData['LOW']],
+                    backgroundColor: ['#dc3545', '#ffc107', '#28a745'],
+                    borderColor: '#0A192F',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...chartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: { ticks: { color: '#fff' }, grid: { color: '#333' } },
+                    y: { ticks: { color: '#fff' }, grid: { color: '#333' } }
+                }
+            }
+        });
+    }
+
+    // Daily Chart
+    const ctx3 = document.getElementById('dailyChart')?.getContext('2d');
+    if (ctx3) {
+        const labels = [];
+        const totalData = [];
+        const phishingData = [];
+        const legitimateData = [];
+
+        {% for stat in daily_stats %}
+            labels.push('{{ stat.date|date:"M d" }}');
+            totalData.push({{ stat.total_checks }});
+            phishingData.push({{ stat.phishing_detected }});
+            legitimateData.push({{ stat.legitimate_detected }});
+        {% endfor %}
+
+        new Chart(ctx3, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Total Checks',
+                        data: totalData,
+                        borderColor: '#17a2b8',
+                        backgroundColor: 'rgba(23, 162, 184, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Phishing Detected',
+                        data: phishingData,
+                        borderColor: '#dc3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Legitimate',
+                        data: legitimateData,
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    x: { ticks: { color: '#fff' }, grid: { color: '#333' } },
+                    y: { ticks: { color: '#fff' }, grid: { color: '#333' } }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}
+
+{% endblock %}

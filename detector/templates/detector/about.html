@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}About - Phishing Detection AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="text-white mb-3"><i class="fas fa-info-circle"></i> About This Project</h1>
+                <p class="lead text-light">AI-Powered Phishing Website Detection System</p>
+            </div>
+
+            <!-- Project Overview -->
+            <div class="card bg-dark border-info mb-4">
+                <div class="card-header bg-dark border-info">
+                    <h5 class="text-info mb-0">Project Overview</h5>
+                </div>
+                <div class="card-body text-light">
+                    <p>
+                        This is a production-ready AI-powered phishing detection system built with Django and Machine Learning.
+                        It analyzes URLs using advanced feature extraction techniques and multiple ML algorithms to detect phishing
+                        attempts with high accuracy.
+                    </p>
+                    <p>
+                        The system is designed for final year engineering submission and resume showcase, demonstrating full-stack
+                        development capabilities from backend architecture to frontend UI design.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="card bg-dark border-success mb-4">
+                <div class="card-header bg-dark border-success">
+                    <h5 class="text-success mb-0">Technology Stack</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-info mb-3">Backend</h6>
+                            <ul class="text-light small">
+                                <li><i class="fab fa-python"></i> Python 3.x</li>
+                                <li><i class="fab fa-github"></i> Django Framework</li>
+                                <li><i class="fas fa-cube"></i> Django REST Framework</li>
+                                <li><i class="fas fa-database"></i> SQLite Database</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-info mb-3">Machine Learning</h6>
+                            <ul class="text-light small">
+                                <li><i class="fas fa-brain"></i> Scikit-learn</li>
+                                <li><i class="fas fa-table"></i> Pandas & NumPy</li>
+                                <li><i class="fas fa-save"></i> Joblib</li>
+                                <li><i class="fas fa-cube"></i> Multiple ML Models</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr class="bg-secondary my-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-info mb-3">Frontend</h6>
+                            <ul class="text-light small">
+                                <li><i class="fab fa-html5"></i> HTML5</li>
+                                <li><i class="fab fa-css3"></i> CSS3</li>
+                                <li><i class="fab fa-bootstrap"></i> Bootstrap 5</li>
+                                <li><i class="fab fa-js"></i> JavaScript</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-info mb-3">Tools & Libraries</h6>
+                            <ul class="text-light small">
+                                <li><i class="fas fa-chart-line"></i> Chart.js</li>
+                                <li><i class="fas fa-font-awesome"></i> FontAwesome Icons</li>
+                                <li><i class="fas fa-envelope"></i> Email Alerts</li>
+                                <li><i class="fas fa-shield-alt"></i> CSRF Protection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="card bg-dark border-warning mb-4">
+                <div class="card-header bg-dark border-warning">
+                    <h5 class="text-warning mb-0">Key Features</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="text-light">
+                        <li><strong>Advanced Feature Extraction:</strong> Extracts 12+ features from URLs including HTTPS presence, domain age, suspicious keywords, and more</li>
+                        <li><strong>Multiple ML Models:</strong> Compares Logistic Regression, Decision Tree, Random Forest, and SVM for optimal accuracy</li>
+                        <li><strong>Real-time Prediction:</strong> Instant analysis with confidence scores and risk level assessment</li>
+                        <li><strong>Prediction Logging:</strong> Complete database logging of all predictions for audit trails</li>
+                        <li><strong>Analytics Dashboard:</strong> Visual representation of predictions using Chart.js</li>
+                        <li><strong>REST API:</strong> Full REST API for integration with external systems</li>
+                        <li><strong>Email Alerts:</strong> High-risk phishing alerts sent to admin</li>
+                        <li><strong>Dark Cybersecurity Theme:</strong> Professional dark UI design optimized for security tools</li>
+                        <li><strong>Admin Panel:</strong> Django admin for managing predictions and analytics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="card bg-dark border-danger mb-4">
+                <div class="card-header bg-dark border-danger">
+                    <h5 class="text-danger mb-0">How It Works</h5>
+                </div>
+                <div class="card-body text-light">
+                    <ol>
+                        <li><strong>User Input:</strong> User enters a URL to analyze</li>
+                        <li><strong>Feature Extraction:</strong> System extracts 12+ features from the URL</li>
+                        <li><strong>Model Prediction:</strong> Pre-trained ML model makes prediction with confidence score</li>
+                        <li><strong>Risk Assessment:</strong> Risk level determined (LOW, MEDIUM, HIGH)</li>
+                        <li><strong>Result Display:</strong> Detailed results with feature breakdown shown to user</li>
+                        <li><strong>Database Logging:</strong> All predictions stored in database</li>
+                        <li><strong>Alert System:</strong> High-risk phishing alerts sent to admin</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Model Performance -->
+            <div class="card bg-dark border-success mb-4">
+                <div class="card-header bg-dark border-success">
+                    <h5 class="text-success mb-0">Model Performance</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-light mb-3">
+                        The system trains and compares multiple machine learning models:
+                    </p>
+                    <ul class="text-light">
+                        <li><strong>Logistic Regression:</strong> Fast, interpretable baseline model</li>
+                        <li><strong>Decision Tree:</strong> Easy to understand decision-making process</li>
+                        <li><strong>Random Forest:</strong> Ensemble method with high accuracy</li>
+                        <li><strong>Support Vector Machine (SVM):</strong> Powerful non-linear classifier</li>
+                    </ul>
+                    <p class="text-muted mt-3 small">
+                        <i class="fas fa-info-circle"></i> The best performing model is automatically selected and deployed.
+                        Expected accuracy: 95%+
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature Extraction -->
+            <div class="card bg-dark border-info mb-4">
+                <div class="card-header bg-dark border-info">
+                    <h5 class="text-info mb-0">Feature Extraction</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-light mb-3">The system extracts the following features for analysis:</p>
+                    <table class="table table-dark table-sm">
+                        <thead>
+                            <tr class="text-info">
+                                <th>Feature</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-light">
+                            <tr>
+                                <td>URL Length</td>
+                                <td>Total number of characters in URL</td>
+                            </tr>
+                            <tr>
+                                <td>HTTPS Presence</td>
+                                <td>Whether URL uses secure HTTPS protocol</td>
+                            </tr>
+                            <tr>
+                                <td>Dot Count</td>
+                                <td>Number of dots in the URL</td>
+                            </tr>
+                            <tr>
+                                <td>Special Characters</td>
+                                <td>Count of @, -, _, ?, = characters</td>
+                            </tr>
+                            <tr>
+                                <td>IP Address Presence</td>
+                                <td>Whether URL contains IP address instead of domain</td>
+                            </tr>
+                            <tr>
+                                <td>Suspicious Keywords</td>
+                                <td>Detection of phishing-related keywords</td>
+                            </tr>
+                            <tr>
+                                <td>Subdomain Count</td>
+                                <td>Number of subdomains in the URL</td>
+                            </tr>
+                            <tr>
+                                <td>Domain Age</td>
+                                <td>Whether domain is newly registered</td>
+                            </tr>
+                            <tr>
+                                <td>URL Entropy</td>
+                                <td>Information content of the URL</td>
+                            </tr>
+                            <tr>
+                                <td>Path Length</td>
+                                <td>Length of URL path segment</td>
+                            </tr>
+                            <tr>
+                                <td>Query String</td>
+                                <td>Presence of query parameters</td>
+                            </tr>
+                            <tr>
+                                <td>Fragment</td>
+                                <td>Presence of URL fragment</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- API Documentation -->
+            <div class="card bg-dark border-warning mb-4">
+                <div class="card-header bg-dark border-warning">
+                    <h5 class="text-warning mb-0">API Documentation</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="text-info mb-2">POST /api/predict/</h6>
+                    <p class="text-muted small mb-3">Make a phishing prediction via API</p>
+                    <pre class="bg-secondary bg-opacity-25 p-3 rounded text-light small"><code>{
+    "url": "https://example.com"
+}</code></pre>
+                    <p class="text-info small mb-2">Response:</p>
+                    <pre class="bg-secondary bg-opacity-25 p-3 rounded text-light small"><code>{
+    "url": "https://example.com",
+    "prediction": "Legitimate Website",
+    "confidence": 0.92,
+    "risk_level": "LOW"
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Developer Info -->
+            <div class="card bg-dark border-success mb-4">
+                <div class="card-header bg-dark border-success">
+                    <h5 class="text-success mb-0">Project Information</h5>
+                </div>
+                <div class="card-body text-light">
+                    <table class="table table-dark table-sm mb-0">
+                        <tr>
+                            <td><strong>Purpose:</strong></td>
+                            <td>Final Year Engineering Project & Resume Showcase</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primary Focus:</strong></td>
+                            <td>Full-Stack Development + Machine Learning</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Development Approach:</strong></td>
+                            <td>Production-Ready, Professional Code Quality</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Database:</strong></td>
+                            <td>SQLite (configurable for MySQL/PostgreSQL)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deployment Ready:</strong></td>
+                            <td>Yes - Can be deployed on AWS, Heroku, DigitalOcean</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center">
+                <a href="{% url 'index' %}" class="btn btn-lg btn-gradient">
+                    <i class="fas fa-shield-alt"></i> Start Detecting Phishing URLs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
